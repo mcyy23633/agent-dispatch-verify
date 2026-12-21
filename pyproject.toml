@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,8 +8,27 @@ version = "0.1.0"
 description = "File-based acceptance and delivery-rate measurement for multi-agent systems"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
-keywords = ["multi-agent", "ai-agents", "verification", "delivery-rate"]
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Location" }]
+keywords = ["multi-agent", "ai-agents", "verification", "delivery-rate", "openclaw"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Homepage = "https://github.com/mcyy23633/agent-dispatch-verify"
+Repository = "https://github.com/mcyy23633/agent-dispatch-verify"
+Issues = "https://github.com/mcyy23633/agent-dispatch-verify/issues"
 
 [project.scripts]
 agent-dispatch-verify = "agent_dispatch_verify.cli:main"
