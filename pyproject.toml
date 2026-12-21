@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-dispatch-verify"
+version = "0.1.0"
+description = "File-based acceptance and delivery-rate measurement for multi-agent systems"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["multi-agent", "ai-agents", "verification", "delivery-rate"]
+
+[project.scripts]
+agent-dispatch-verify = "agent_dispatch_verify.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

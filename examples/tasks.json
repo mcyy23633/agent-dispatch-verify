@@ -1,0 +1,10 @@
+{
+  "round": "example-five-agent-round",
+  "tasks": [
+    {"agent": "local",   "prompt": "Write the coordinator summary.", "output": "local.md",   "min_bytes": 50, "claimed_done": true, "elapsed_s": 77},
+    {"agent": "pc-ops",  "prompt": "List computer-operation tasks.", "output": "pc-ops.md",  "min_bytes": 50, "claimed_done": true, "elapsed_s": 75},
+    {"agent": "vision",  "prompt": "Write vision next steps.", "output": "vision.md",  "min_bytes": 50, "must_contain": ["YOLO26"], "claimed_done": true, "elapsed_s": 16},
+    {"agent": "research","prompt": "Write a research note.", "output": "research.md","min_bytes": 50, "claimed_done": true, "elapsed_s": 75},
+    {"agent": "checker", "prompt": "Check the other four files.", "output": "checker.md", "min_bytes": 50, "claimed_done": true, "elapsed_s": 15}
+  ]
+}
