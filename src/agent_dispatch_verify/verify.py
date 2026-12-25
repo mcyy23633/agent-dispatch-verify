@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .spec import Round, Task
+from .tiers import Evidence, TierGrades, grade
 
 
 @dataclass
@@ -16,6 +17,7 @@ class Result:
     detail: str = ""
     size: int | None = None
     elapsed_s: float | None = None
+    tiers: TierGrades | None = None
 
     @property
     def delivered(self) -> bool:
@@ -23,6 +25,14 @@ class Result:
 
 
 def verify_task(task: Task, root: Path) -> Result:
+    result = _verify_file(task, root)
+    # Tier grading uses only recorded evidence; file existence alone
+    # never upgrades any tier.
+    result.tiers = grade(Evidence.from_dict(task.evidence))
+    return result
+
+
+def _verify_file(task: Task, root: Path) -> Result:
     path = root / task.output
     base = dict(agent=task.agent, output=task.output, elapsed_s=task.elapsed_s)
 

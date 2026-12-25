@@ -24,6 +24,7 @@ class Task:
     claimed_done: bool = False
     elapsed_s: float | None = None
     failure: str | None = None
+    evidence: dict | None = None  # tri-state tier evidence, see tiers.py
 
 
 @dataclass
@@ -47,6 +48,7 @@ def load_spec(path: str | Path) -> Round:
             must_contain=list(raw.get("must_contain", [])),
             sha256=raw.get("sha256"), claimed_done=bool(raw.get("claimed_done", False)),
             elapsed_s=raw.get("elapsed_s"), failure=raw.get("failure"),
+            evidence=raw.get("evidence"),
         ))
     if not tasks:
         raise ValueError("spec contains no tasks")

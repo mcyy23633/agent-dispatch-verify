@@ -34,6 +34,11 @@ This tool makes those failures measurable instead of anecdotal.
   `empty_output`, `content_mismatch`, `timeout`, `quota`, `permission`,
   `foreground`, `script_error`, `unknown`.
 - **Delivery rate** per round and per agent, with elapsed time.
+- **Three-tier grading**: each delivery is graded separately as `solved`
+  (test evidence), `merge-ready` (format/lint/build/type/scope), and
+  `trustworthy` (verification evidence matching observed reality). Missing
+  evidence is reported as insufficient, never inferred from file existence.
+  See [docs/tiers.md](docs/tiers.md).
 - **Reports** in Markdown and JSON, suitable for research notes and CI.
 - **Zero dependencies**: Python 3.10+ standard library only.
 - **No secrets by design**: specs reference agents by name; API keys never
@@ -123,14 +128,17 @@ agent-dispatch-verify/
 │   ├── cli.py           # verify command
 │   ├── spec.py          # task spec loading/validation
 │   ├── verify.py        # file-based acceptance + taxonomy
+│   ├── tiers.py         # solved / merge-ready / trustworthy grading
 │   └── report.py        # Markdown / JSON reports
 ├── examples/
 │   ├── tasks.json       # a five-agent round
 │   └── output/          # sample delivered files
 ├── tests/
-│   └── test_verify.py
+│   ├── test_verify.py
+│   └── test_tiers.py
 └── docs/
     ├── case-study.md    # 2/5 → 5/5, measured
+    ├── tiers.md         # three-tier grading criteria
     └── protocol.md      # dispatch protocol and safety gates
 ```
 
@@ -145,6 +153,7 @@ reported, or committed. See [docs/protocol.md](docs/protocol.md).
 ## Roadmap
 
 - [x] File-based acceptance, taxonomy, delivery-rate reports
+- [x] Solved / merge-ready / trustworthy three-tier grading
 - [ ] Multi-step tasks (write A → read A → write B → verify B)
 - [ ] Round-over-round comparison and regression alerts
 - [ ] Adapters: OpenClaw, generic subprocess agents, HTTP agents
